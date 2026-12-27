@@ -39,9 +39,13 @@ markers = [
 ]
 
 [tool.ty.rules]
+disjoint-cast = "error"
+division-by-zero = "error"
+dynamic-function-decorator-return = "error"
 missing-type-argument = "error"
 possibly-unresolved-reference = "error"
 redundant-cast = "error"
+unsound-return = "error"
 blanket-ignore-comment = "error"
 unused-ignore-comment = "error"
 unused-type-ignore-comment = "error"
