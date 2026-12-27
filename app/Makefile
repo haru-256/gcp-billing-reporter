@@ -2,8 +2,8 @@
 
 .PHONY: lint
 lint: ## Run Linter
-	uv run ruff check .
-	uv run mypy .
+	uv run --group lint ruff check .
+	uv run --group lint ty check .
 
 .PHONY: fmt
 fmt: ## Run formatter

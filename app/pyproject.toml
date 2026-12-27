@@ -24,31 +24,24 @@ test = [
     "pytest-console-scripts~=1.4.1",
     "pytest-mock~=3.15.1",
 ]
-lint = ["ruff~=0.15.12", "mypy~=1.20.2"]
+lint = ["ruff~=0.15.12", "ty~=1.5.0"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py314"
 
 [tool.ruff.lint]
-extend-select = ["I"]
+extend-select = ["ANN0", "ANN2", "I"]
 
 [tool.pytest.ini_options]
 markers = [
   "live: tests that call live GCP and Slack integrations",
 ]
 
-[tool.mypy]
-python_version = "3.14"
-exclude = [".venv"]
-
-follow_imports = "silent"
-warn_redundant_casts = true
-warn_unused_ignores = true
-disallow_any_generics = true
-no_implicit_reexport = true
-disallow_untyped_defs = true
-
-[[tool.mypy.overrides]]
-module = "google_crc32c"
-ignore_missing_imports = true
+[tool.ty.rules]
+missing-type-argument = "error"
+possibly-unresolved-reference = "error"
+redundant-cast = "error"
+blanket-ignore-comment = "error"
+unused-ignore-comment = "error"
+unused-type-ignore-comment = "error"
